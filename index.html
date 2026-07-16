@@ -85,7 +85,7 @@ nav {
 .prose-block p:last-child { margin-bottom: 0; }
 
 /* Subtext */
-.sub-text { font-size: 13px; color: #000; letter-spacing: 0.01em; }
+.sub-text { font-size: 20px; color: #000; letter-spacing: 0.01em; }
 
 /* Section heading (smaller prose) */
 .section-heading { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 2.5vw, 1.65rem); color: #000; }
@@ -96,7 +96,7 @@ nav {
 .work-entry:first-child { border-top: 0px solid var(--rule); }
 .we-left { display: flex; flex-direction: column; gap: 2px; }
 .we-title { font-family: var(--serif); font-weight:100; font-size: 1rem; font-weight: 700; color: #000; line-height: 1.3; }
-.we-org { font-size: 12px; color: #000; }
+.we-org { font-size: 12px; font-weight:100; color: #000; }
 .we-period { font-size: 12px; color: #000; white-space: nowrap; flex-shrink: 0; }
 
 /* ── FEATURE ENTRIES ── */
@@ -120,7 +120,7 @@ nav {
   display: inline-flex; align-items: center; gap: 0.4rem;
   margin-top: 1rem;
   font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  background: none; border: 1px solid var(--rule); color: #000;
+  background: none; border: 0px solid var(--rule); color: #000;
   padding: 0.5rem 1rem; border-radius: 1px;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -143,14 +143,14 @@ nav {
 .carousel-img img { position: absolute; inset: 0; }
 .carousel-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 .carousel-caption { padding: 1.1rem var(--pad); background: #fff; border-top: 0.5px solid var(--rule); }
-.carousel-caption-title { font-family: var(--serif); font-size: 15px; font-weight: 700; color: #000; margin-bottom: 5px; }
+.carousel-caption-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: #000; margin-bottom: 5px; }
 .carousel-caption-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .carousel-tag { font-size: 10px; font-weight: 200; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 1px; background: #F0F0F0; color: #000; }
 .carousel-year { font-size: 10px; color: #000; }
 .carousel-hint { font-size: 15px; color: #000; margin-left: auto; }
 
 /* Dots */
-.carousel-dots { position: absolute; bottom: 4.5rem; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; }
+.carousel-dots { position: absolute; bottom: 4.5rem; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; padding: 1rem; }
 .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.18); transition: background 0.2s, transform 0.2s; }
 .carousel-dot.active { background: #000; transform: scale(1.25); }
 
@@ -369,8 +369,8 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
     <div class="split-visual" style="padding: 0;">
       <!-- Carousel -->
       <div class="carousel" id="studioCarousel" role="region" aria-label="Studio projects">
-        <div id="carouselSlides"></div>
         <div class="carousel-dots" id="carouselDots" aria-hidden="true"></div>
+        <div id="carouselSlides"></div>
       </div>
     </div>
   </div>
@@ -410,7 +410,7 @@ const C = CONTENT;
 
 // About
 $('about-prose').innerHTML = buildProse(C.about.prose);
-$('about-location').textContent = `${C.meta.role} · ${C.meta.location}`;
+$('about-location').textContent = `${C.meta.location}`;
 if (C.about.photo) {
   $('about-photo').innerHTML = `<img src="${C.about.photo}" alt="Peiying Loh">`;
 }
@@ -490,7 +490,7 @@ function awardEntryHTML(a) {
   return `<div class="work-entry">
     <div class="we-left">
       <span class="we-title">${titleContent}</span>
-      <span class="we-org">${a.org}${a.project ? ' &mdash; <em>' + a.project + '</em>' : ''}</span>
+      <span class="we-org">${a.org}${a.project ? ' &mdash; ' + a.project : ''}</span>
     </div>
     <span class="we-period">${a.year}</span>
   </div>`;

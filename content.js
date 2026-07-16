@@ -18,7 +18,7 @@ const CONTENT = {
     location:   "Singapore & Uppsala, Sweden",
     linkedin:   "https://linkedin.com/in/peiyingloh",
     studio:     "https://kontinentalist.com",
-    year:       "2025",
+    year:       "2026",
   },
 
   /* ── ABOUT ──────────────────────────────────── */
@@ -26,9 +26,9 @@ const CONTENT = {
     chapter: "About",
     // Each string = one paragraph. Use <span class="ag"> for green, <span class="ay"> for yellow highlight.
     prose: [
-      `I co-founded <span class="ag"><a href="https://kontinentalist.com" target="_blank" rel="noopener">Kontinentalist</a></span>, an award-winning data-driven editorial studio focused on Asian stories.`,
-      `As a <span class="ag">data storyteller</span> and visualisation practitioner, I work with organisations of all kinds to help them communicate better with the public.`,
-      `I'm passionate about telling stories with <span class="ay">history</span>, exploring cultural contexts, and helping others understand the systems that societies inherit and continue.`,
+      `I co-founded <span class="ag"><a href="https://kontinentalist.com" target="_blank" rel="noopener">Kontinentalist</a></span>, an award-winning data-informed editorial studio focused on Asian stories. I work with organisations of all shapes and sizes to improve their public communication.`,
+      `As a <span class="ag">data storyteller</span> and visualisation practitioner, my expertise lies in  making complex information accessible and easy to understand.`,
+      `I'm passionate about telling stories with <span class="ay">history</span>, exploring cultural contexts, and unpacking systems that societies inherit and continue.`,
     ],
     // Replace null with your photo path, e.g. "images/peiying.jpg"
     photo: "peiying.jpg",
@@ -42,8 +42,9 @@ const CONTENT = {
     previewCount: 4,
     roles: [
       { title: "Co-Founder",                                  org: "Kontinentalist",                                period: "Mar 2017–present" },
+      { title: "Management Consultant",                       org: "Olof AB",                                       period: "May 2025–present" },
       { title: "Board Member",                                org: "Society for News Design",                      period: "2024–present"      },
-      { title: "MSc Data, Inequality & Society",             org: "University of Edinburgh · Distinction · Chevening Scholar", period: "2024" },
+      { title: "MSc Data, Inequality & Society",              org: "University of Edinburgh | Chevening Scholar", period: "2024" },
       { title: "Judge",                                       org: "Information is Beautiful Awards",               period: "2023, 2024"       },
       { title: "Selected Participant",                        org: "Google News Initiative, Asia Pacific Product Lab", period: "2022"            },
       { title: "Singapore Representative",                    org: "IATSS Forum Leadership Programme, 62nd batch",  period: "Sep–Nov 2019"      },
@@ -117,8 +118,7 @@ const CONTENT = {
  
       // ── 2021 ──
       { type: "podcast",   title: "Kontinentalist's Peiying Loh talks about creating data-driven stories on Asia", publisher: "Splice Lo-Fi", year: "2021", url: "https://open.spotify.com/show/5xH2addh28n7AVnt32mpsB" },
-    
- 
+  
       // ── 2016–2015 ──
       { type: "article",   title: "Christianity in 19th-century Singapore",                         publisher: "Christianity in Asia: Sacred Art and Visual Splendour, Asian Civilisations Museum", year: "2016", url: "" },
       { type: "article",   title: "The Evolving Narrative",                                         publisher: "ISSUE: The History, Substation",                     year: "2015", url: "" },
@@ -135,8 +135,8 @@ const CONTENT = {
     chapter: "My Works",
     // Each string = one paragraph
     prose: [
-      `At the intersection of <span class="ag">data</span>, <span class="ay">feminism</span>, craft &amp; history.`,
-      `Processing through knowledge and stories through tactile and slow experiences, and exploring what it means to work across digital and the physical.`,
+      `My work is at the intersection of <span class="ag">data</span>, <span class="ay">feminism</span>, craft &amp; history.`,
+      `I love processing knowledge and stories through tacticle and slow experiences, exploring what it means to work across digital and the physical.`,
     ],
     // Carousel projects. Add your own images by setting imageSrc.
     // Each project links to project.html?id=YOUR_ID
