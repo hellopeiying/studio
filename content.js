@@ -47,7 +47,7 @@ const CONTENT = {
       { title: "MSc Data, Inequality & Society",              org: "University of Edinburgh | Chevening Scholar", period: "2024" },
       { title: "Singapore Representative",                    org: "IATSS Forum Leadership Programme, 62nd batch",  period: "Sep–Nov 2019"      },
       { title: "Curatorial Research Assistant",               org: "Asian Civilisations Museum",                    period: "Oct 2014–Jan 2017" },
-      { title: "BA (Hons), History & European Studies",       org: "National University of Singapore | Second Class Upper", period: "2010–2014" },
+      { title: "BA (Hons), History (Minor in European Studies)",       org: "National University of Singapore | Second Class Upper", period: "2010–2014" },
       // Add more roles here:
       // { title: "", org: "", period: "" },
     ],

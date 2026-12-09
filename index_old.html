@@ -15,6 +15,10 @@ body { background: #fff; color: #000; font-family: 'Outfit', sans-serif; font-si
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { cursor: pointer; font-family: inherit; }
 
+/* ── PROFILE LINK ── */
+.profile-link { display: inline-block; margin-top: 1.75rem; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #000; text-decoration: none; border-bottom: 1px solid #000; padding-bottom: 2px; transition: color 0.15s, border-color 0.15s; }
+.profile-link:hover { color: var(--green); border-color: var(--green); }
+
 /* ── TOKENS ── */
 :root {
   --green:  #4BA840;
@@ -70,8 +74,6 @@ nav {
 .split-text { padding: var(--pad); display: flex; flex-direction: column; justify-content: center; }
 .split-visual { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-left: 0.5px solid var(--rule); background: #fff; }
 
-/* Chapter label */
-.chapter-label { font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #000; }
 
 /* ── WORK — full width, daisy as background ── */
 .work-fullwidth { position: relative; padding: var(--pad); min-height: 60vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
@@ -104,13 +106,8 @@ nav {
 .feature-entry { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 0.5px solid var(--rule); text-decoration: none; color: inherit; transition: padding-left 0.15s; }
 .feature-entry:first-child { border-top: 0.5px solid var(--rule); }
 .feature-entry:hover { padding-left: 0.4rem; }
-.feat-badge { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 1px; white-space: nowrap; flex-shrink: 0; }
-.fb-podcast    { background: var(--yellow);  color: #000; }
-.fb-article    { background: var(--green);   color: #fff; }
-.fb-interview  { background: #000;            color: #fff; }
-.fb-newsletter { background: #EBEBEB;         color: #000; }
-.fb-talk       { background: #000;            color: #fff; }
-.feat-title-text { font-family: var(--serif); font-size: 1rem; font-style: italic; color: #000; line-height: 1.35; }
+.feat-type { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #999; white-space: nowrap; flex-shrink: 0; min-width: 60px; }
+.feat-title-text { font-family: var(--serif); font-size: 1rem; color: #000; line-height: 1.35; }
 .feat-year { font-size: 11px; color: #000; flex-shrink: 0; }
 
 /* ── EXPAND / COLLAPSE ── */
@@ -125,14 +122,12 @@ nav {
   transition: background 0.15s, border-color 0.15s;
 }
 .expand-btn:hover { background: #fff; border-color: var(--yellow); }
-.expand-btn .btn-arrow { transition: transform 0.2s; display: inline-block; }
-.expand-btn.open .btn-arrow { transform: rotate(180deg); }
 
 /* ── DAISY VISUAL ── */
 .daisy-visual { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 
 /* ── PHOTO PLACEHOLDER ── */
-.photo-placeholder { width: 100%; height: 100%; background: #F5F5F0; display: flex; align-items: center; justify-content: center; }
+.photo-placeholder { width: 100%; height: 100%; background: #fff; display: flex; align-items: center; justify-content: center; }
 .photo-placeholder span { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #BBB; }
 
 /* ── CAROUSEL ── */
@@ -145,7 +140,7 @@ nav {
 .carousel-caption { padding: 1.1rem var(--pad); background: #fff; border-top: 0.5px solid var(--rule); }
 .carousel-caption-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: #000; margin-bottom: 5px; }
 .carousel-caption-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.carousel-tag { font-size: 10px; font-weight: 200; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 1px; background: #F0F0F0; color: #000; }
+.carousel-tag { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #999; }
 .carousel-year { font-size: 10px; color: #000; }
 .carousel-hint { font-size: 15px; color: #000; margin-left: auto; }
 
@@ -163,9 +158,7 @@ nav {
 .contact-link:first-child { border-top: 0.5px solid var(--rule); }
 .contact-link:hover { padding-left: 0.4rem; }
 .cl-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #000; min-width: 90px; }
-.cl-value { font-family: var(--serif); font-size: 1.05rem; font-style: italic; color: #000; flex: 1; margin-left: 1rem; }
-.cl-arrow { color: #BBB; transition: transform 0.15s, color 0.15s; }
-.contact-link:hover .cl-arrow { transform: translateX(4px); color: #000; }
+.cl-value { font-family: var(--serif); font-size: 1.05rem; color: #000; flex: 1; margin-left: 1rem; }
 
 /* ── FOOTER ── */
 footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
@@ -173,9 +166,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 .footer-link { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #000; text-decoration: none; }
 .footer-link:hover { text-decoration: underline; }
 
-/* ── SCROLL REVEAL ── */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.65s ease, transform 0.65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ══════════════════════════
    TABLET  ≤ 1024px
@@ -190,7 +180,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 @media (max-width: 768px) {
   :root { --nav-h: 52px; }
 
-  .nav-links, .nav-sep { display: none; }
+  .nav-links { display: none; }
   .nav-toggle { display: flex; }
   .nav-drawer { display: block; }
 
@@ -236,15 +226,10 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
   <div class="nav-inner">
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li class="nav-sep"></li>
       <li><a href="#work">Work</a></li>
-      <li class="nav-sep"></li>
       <li><a href="#awards">Awards</a></li>
-      <li class="nav-sep"></li>
       <li><a href="#features">Features</a></li>
-      <li class="nav-sep"></li>
-      <li><a href="#studio">Studio</a></li>
-      <li class="nav-sep"></li>
+      <!-- <li><a href="#studio">Studio</a></li> -->
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
@@ -257,17 +242,17 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
   <a href="#work">Work</a>
   <a href="#awards">Awards</a>
   <a href="#features">Features</a>
-  <a href="#studio">Studio</a>
+  <!-- <a href="#studio">Studio</a> -->
   <a href="#contact">Contact</a>
 </div>
 
 <!-- ── ABOUT ────────────────────────────── -->
 <section class="chapter-section" id="about" style="margin-top: var(--nav-h);">
   <div class="split">
-    <div class="split-text reveal">
-      <span class="chapter-label">About</span>
+    <div class="split-text">
       <div class="prose-block" id="about-prose"></div>
       <p class="sub-text" id="about-location"></p>
+      <a href="about.html" class="profile-link">Full profile</a>
     </div>
     <div class="split-visual">
       <div class="photo-placeholder" id="about-photo">
@@ -298,8 +283,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
         </svg>
       </div>
     </div>
-    <div class="split-text reveal">
-      <span class="chapter-label">Work</span>
+    <div class="split-text">
       <h2 class="section-heading" id="work-heading"></h2>
       <div class="work-list" id="work-preview"></div>
       <div class="expandable-extra" id="work-extra">
@@ -307,7 +291,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
       </div>
       <button class="expand-btn" id="work-expand-btn" style="display:none;" aria-expanded="false">
         <span class="btn-label">See all roles</span>
-        <span class="btn-arrow">↓</span>
       </button>
     </div>
   </div>
@@ -316,8 +299,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 <!-- ── AWARDS ───────────────────────────── -->
 <section class="chapter-section" id="awards">
   <div class="split">
-    <div class="split-text reveal">
-      <span class="chapter-label">Awards</span>
+    <div class="split-text">
       <h2 class="section-heading" id="awards-heading"></h2>
       <div class="work-list" id="awards-preview"></div>
       <div class="expandable-extra" id="awards-extra">
@@ -325,7 +307,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
       </div>
       <button class="expand-btn" id="awards-expand-btn" style="display:none;" aria-expanded="false">
         <span class="btn-label">See all awards</span>
-        <span class="btn-arrow">↓</span>
       </button>
     </div>
      <div class="split-visual">
@@ -344,8 +325,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
         <span>Photo</span>
       </div>
     </div>
-    <div class="split-text reveal">
-      <span class="chapter-label">Features</span>
+    <div class="split-text">
       <h2 class="section-heading" id="features-heading"></h2>
       <div class="feature-list" id="features-preview"></div>
       <div class="expandable-extra" id="features-extra">
@@ -353,7 +333,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
       </div>
       <button class="expand-btn" id="features-expand-btn" style="display:none;" aria-expanded="false">
         <span class="btn-label">See all features</span>
-        <span class="btn-arrow">↓</span>
       </button>
     </div>
   </div>
@@ -362,8 +341,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 <!-- ── STUDIO ────────────────────────────── -->
 <section class="chapter-section" id="studio">
   <div class="split">
-    <div class="split-text reveal">
-      <span class="chapter-label">Studio</span>
+    <div class="split-text">
       <div class="prose-block" id="studio-prose"></div>
     </div>
     <div class="split-visual" style="padding: 0;">
@@ -379,11 +357,10 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 <!-- ── CONTACT ───────────────────────────── -->
 <section class="contact-section" id="contact">
   <div class="contact-inner">
-    <div class="contact-text reveal">
-      <span class="chapter-label">Contact</span>
+    <div class="contact-text">
       <div class="prose-block" style="font-size: clamp(1.5rem, 3vw, 2.2rem);" id="contact-prose"></div>
     </div>
-    <div class="contact-links-panel reveal">
+    <div class="contact-links-panel">
       <div id="contact-links"></div>
     </div>
   </div>
@@ -392,7 +369,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 <!-- FOOTER -->
 <footer>
   <span class="footer-copy" id="footer-copy"></span>
-  <a href="#" class="footer-link" id="footer-studio"></a>
 </footer>
 
 <script src="content.js"></script>
@@ -464,12 +440,11 @@ $('contact-links').innerHTML = C.contact.links.map(l => `
   <a href="${l.href}" class="contact-link"${l.external ? ' target="_blank" rel="noopener"' : ''}>
     <span class="cl-label">${l.label}</span>
     <span class="cl-value">${l.value}</span>
-    <span class="cl-arrow">→</span>
   </a>`).join('');
 
 // Footer
 $('footer-copy').textContent = `© ${C.meta.year} ${C.meta.name}`;
-const fsl = $('footer-studio'); fsl.href = C.meta.studio; fsl.textContent = `${C.studio.chapter ? '' : ''}Kontinentalist`;
+$('footer-studio').remove();
 
 /* ── Work entry HTML ── */
 function workEntryHTML(r) {
@@ -498,9 +473,8 @@ function awardEntryHTML(a) {
 
 /* ── Feature entry HTML ── */
 function featureEntryHTML(f) {
-  const badgeClass = { podcast:'fb-podcast', article:'fb-article', interview:'fb-interview', newsletter:'fb-newsletter', talk:'fb-talk' }[f.type] || 'fb-article';
   return `<a href="${f.url}" class="feature-entry"${f.url && f.url !== '#' ? ' target="_blank" rel="noopener"' : ''}>
-    <span class="feat-badge ${badgeClass}">${f.type}</span>
+    <span class="feat-type">${f.type}</span>
     <span class="feat-title-text">${f.title} &mdash; ${f.publisher}</span>
     <span class="feat-year">${f.year}</span>
   </a>`;
@@ -544,7 +518,7 @@ function buildCarousel() {
     } else {
       // Placeholder with daisy + accent colour
       const ph = el('div', 'carousel-placeholder');
-      ph.style.background = p.accentColor === '#F2D94E' ? '#FFFFF0' : p.accentColor === '#000111' ? '#F5F5F5' : '#EEF7EC';
+      ph.style.background = '#fff';
       ph.innerHTML = daisySVG(p.accentColor);
       imgArea.appendChild(ph);
     }
@@ -654,12 +628,6 @@ const io = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(id => { const s = $(id); if (s) io.observe(s); });
 
-/* ── Scroll reveal ── */
-const revealIO = new IntersectionObserver(
-  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-  { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-);
-document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 </script>
 </body>
 </html>

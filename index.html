@@ -16,8 +16,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { cursor: pointer; font-family: inherit; }
 
 /* ── PROFILE LINK ── */
-.profile-link { display: inline-block; margin-top: 1.75rem; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #000; text-decoration: none; border-bottom: 1px solid #000; padding-bottom: 2px; transition: color 0.15s, border-color 0.15s; }
-.profile-link:hover { color: var(--green); border-color: var(--green); }
+.profile-link { display: inline-block; margin-top: 1.75rem; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #000; text-decoration: none; transition: color 0.15s; }
+.profile-link:hover { color: var(--green); }
 
 /* ── TOKENS ── */
 :root {
@@ -122,6 +122,7 @@ nav {
   transition: background 0.15s, border-color 0.15s;
 }
 .expand-btn:hover { background: #fff; border-color: var(--yellow); }
+a.expand-btn { text-decoration: none; }
 
 /* ── DAISY VISUAL ── */
 .daisy-visual { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
@@ -217,19 +218,35 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
   .contact-text { padding: 2rem 1.25rem 1.25rem; }
   .contact-links-panel { padding: 1.25rem; }
 }
+
+/* ── MOTION (interactive text, daisy, drifting petals) ── */
+#dust { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+.w { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; will-change: transform; }
+.ay.ay-split { background: none; padding: 0; }
+.ay-split .ch { background: var(--yellow); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#daisy { width: min(80%, 420px); height: auto; overflow: visible; touch-action: pan-y; }
+
+/* Nav daisy */
+.nav-daisy { position: absolute; left: 0; top: 50%; margin-top: -17px; width: 34px; height: 34px; display: block; }
+.nav-daisy svg { width: 100%; height: 100%; display: block; will-change: transform; }
 </style>
 </head>
 <body>
 
+<canvas id="dust" aria-hidden="true"></canvas>
+
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
+  <a href="#about" class="nav-daisy" aria-label="Peiying Loh, home"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><g transform="translate(50,50)"><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(0)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(40)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(80)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(120)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(160)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(200)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(240)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(280)"/><ellipse cx="0" cy="-24" rx="8" ry="17" fill="#F2D94E" transform="rotate(320)"/><circle cx="0" cy="0" r="12" fill="#000"/></g></svg></a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#features">Features</a></li>
-      <!-- <li><a href="#studio">Studio</a></li> -->
+      <li><a href="about.html">About</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="projects.html">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
@@ -238,11 +255,11 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
   </div>
 </nav>
 <div class="nav-drawer" id="navDrawer" aria-hidden="true">
-  <a href="#about">About</a>
-  <a href="#work">Work</a>
-  <a href="#awards">Awards</a>
-  <a href="#features">Features</a>
-  <!-- <a href="#studio">Studio</a> -->
+  <a href="about.html">About</a>
+  <a href="work.html">Work</a>
+  <a href="awards.html">Awards</a>
+  <a href="features.html">Features</a>
+  <a href="projects.html">Projects</a>
   <a href="#contact">Contact</a>
 </div>
 
@@ -252,7 +269,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
     <div class="split-text">
       <div class="prose-block" id="about-prose"></div>
       <p class="sub-text" id="about-location"></p>
-      <a href="about.html" class="profile-link">Full profile</a>
+      <a href="about.html" class="profile-link">More about me</a>
     </div>
     <div class="split-visual">
       <div class="photo-placeholder" id="about-photo">
@@ -267,18 +284,10 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
   <div class="split">
     <div class="split-visual">
       <div class="daisy-visual" aria-hidden="true">
-        <svg width="300" height="300" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(70,70)">
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(0)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(40)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(80)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(120)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(160)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(200)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(240)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(280)"/>
-            <ellipse cx="0" cy="-32" rx="10" ry="30" fill="#F2D94E" transform="rotate(320)"/>
-            <circle cx="0" cy="0" r="20" fill="#000"/>
+        <svg id="daisy" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g id="daisyRoot" transform="translate(200,200)">
+            <g id="petals"></g>
+            <circle id="core" cx="0" cy="0" r="57" fill="#000"/>
           </g>
         </svg>
       </div>
@@ -286,12 +295,9 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
     <div class="split-text">
       <h2 class="section-heading" id="work-heading"></h2>
       <div class="work-list" id="work-preview"></div>
-      <div class="expandable-extra" id="work-extra">
-        <div class="work-list" id="work-more-list"></div>
-      </div>
-      <button class="expand-btn" id="work-expand-btn" style="display:none;" aria-expanded="false">
+      <a href="work.html" class="expand-btn" id="work-expand-btn" style="display:none;">
         <span class="btn-label">See all roles</span>
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -302,12 +308,9 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
     <div class="split-text">
       <h2 class="section-heading" id="awards-heading"></h2>
       <div class="work-list" id="awards-preview"></div>
-      <div class="expandable-extra" id="awards-extra">
-        <div class="work-list" id="awards-more-list"></div>
-      </div>
-      <button class="expand-btn" id="awards-expand-btn" style="display:none;" aria-expanded="false">
+      <a href="awards.html" class="expand-btn" id="awards-expand-btn" style="display:none;">
         <span class="btn-label">See all awards</span>
-      </button>
+      </a>
     </div>
      <div class="split-visual">
       <div class="photo-placeholder" id="awards-photo">
@@ -328,12 +331,9 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
     <div class="split-text">
       <h2 class="section-heading" id="features-heading"></h2>
       <div class="feature-list" id="features-preview"></div>
-      <div class="expandable-extra" id="features-extra">
-        <div class="feature-list" id="features-more-list"></div>
-      </div>
-      <button class="expand-btn" id="features-expand-btn" style="display:none;" aria-expanded="false">
+      <a href="features.html" class="expand-btn" id="features-expand-btn" style="display:none;">
         <span class="btn-label">See all features</span>
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -397,7 +397,6 @@ const wPrev = C.work.roles.slice(0, C.work.previewCount);
 const wMore = C.work.roles.slice(C.work.previewCount);
 $('work-preview').innerHTML = wPrev.map(workEntryHTML).join('');
 if (wMore.length) {
-  $('work-more-list').innerHTML = wMore.map(workEntryHTML).join('');
   $('work-expand-btn').style.display = 'inline-flex';
   $('work-expand-btn').querySelector('.btn-label').textContent = `See all ${C.work.roles.length} roles`;
 }
@@ -411,7 +410,6 @@ const aPrev = C.awards.items.slice(0, C.awards.previewCount);
 const aMore = C.awards.items.slice(C.awards.previewCount);
 $('awards-preview').innerHTML = aPrev.map(awardEntryHTML).join('');
 if (aMore.length) {
-  $('awards-more-list').innerHTML = aMore.map(awardEntryHTML).join('');
   $('awards-expand-btn').style.display = 'inline-flex';
   $('awards-expand-btn').querySelector('.btn-label').textContent = `See all ${C.awards.items.length} awards`;
 }
@@ -425,7 +423,6 @@ const fPrev = C.features.items.slice(0, C.features.previewCount);
 const fMore = C.features.items.slice(C.features.previewCount);
 $('features-preview').innerHTML = fPrev.map(featureEntryHTML).join('');
 if (fMore.length) {
-  $('features-more-list').innerHTML = fMore.map(featureEntryHTML).join('');
   $('features-expand-btn').style.display = 'inline-flex';
   $('features-expand-btn').querySelector('.btn-label').textContent = `See all ${C.features.items.length} features`;
 }
@@ -444,7 +441,6 @@ $('contact-links').innerHTML = C.contact.links.map(l => `
 
 // Footer
 $('footer-copy').textContent = `© ${C.meta.year} ${C.meta.name}`;
-$('footer-studio').remove();
 
 /* ── Work entry HTML ── */
 function workEntryHTML(r) {
@@ -494,9 +490,6 @@ function setupExpandable(btnId, extraId) {
     label.textContent = isOpen ? 'See less' : baseLabel;
   });
 }
-setupExpandable('work-expand-btn', 'work-extra');
-setupExpandable('awards-expand-btn', 'awards-extra');
-setupExpandable('features-expand-btn', 'features-extra');
 
 /* ── Carousel ── */
 function buildCarousel() {
@@ -628,6 +621,278 @@ const io = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(id => { const s = $(id); if (s) io.observe(s); });
 
+
+/* ══════════════════════════
+   MOTION
+══════════════════════════ */
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = id => document.getElementById(id);
+
+  /* Pointer */
+  const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+  let lastX = null, lastY = null;
+  addEventListener('pointermove', e => {
+    if (lastX !== null) { mouse.vx += (e.clientX - lastX) * 0.5; mouse.vy += (e.clientY - lastY) * 0.5; }
+    lastX = e.clientX; lastY = e.clientY;
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+  }, { passive: true });
+  function leave() { mouse.active = false; mouse.x = mouse.y = -9999; lastX = lastY = null; }
+  document.documentElement.addEventListener('mouseleave', leave);
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave(); });
+  addEventListener('pointercancel', leave);
+
+  /* Text -> letters (about, studio and contact prose) */
+  const letters = [];
+  function split(node) {
+    Array.from(node.childNodes).forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tok => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          for (const chr of tok) {
+            const c = document.createElement('span'); c.className = 'ch'; c.textContent = chr;
+            w.appendChild(c);
+            letters.push({ el: c, x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, hx: 0, hy: 0, rest: true });
+          }
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) {
+        if (n.classList.contains('ay')) n.classList.add('ay-split');
+        split(n);
+      }
+    });
+  }
+  if (!reduce) {
+    ['about-prose', 'studio-prose', 'contact-prose'].forEach(id => {
+      const host = byId(id); if (!host) return;
+      const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = host.textContent;
+      split(host);
+      host.insertBefore(sr, host.firstChild);
+    });
+  }
+
+  function measure() {
+    const sx = scrollX, sy = scrollY;
+    letters.forEach(l => {
+      const r = l.el.getBoundingClientRect();
+      l.hx = r.left + sx + r.width / 2 - l.x;
+      l.hy = r.top + sy + r.height / 2 - l.y;
+    });
+  }
+
+  /* Daisy */
+  const svg = byId('daisy'), petalsG = byId('petals'), core = byId('core'), root = byId('daisyRoot');
+  const NS = 'http://www.w3.org/2000/svg';
+  const N = 9, petals = [];
+  for (let i = 0; i < N; i++) {
+    const g = document.createElementNS(NS, 'g');
+    const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', 0); e.setAttribute('cy', -92); e.setAttribute('rx', 28); e.setAttribute('ry', 86);
+    e.setAttribute('fill', '#F2D94E');
+    g.appendChild(e); petalsG.appendChild(g);
+    petals.push({ g, base: i * (360 / N), off: 0, v: 0 });
+  }
+  if (reduce) petals.forEach(p => p.g.setAttribute('transform', `rotate(${p.base})`));
+
+  /* Drifting petals and leaves */
+  const cv = byId('dust'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const parts = [];
+  const PETAL_COLS = ['#F2D94E', '#F2D94E', '#F7E57A', '#EBCB2E', '#F4B8C8', '#F4B8C8', '#F8CFD9', '#EE9FB5'];
+  const LEAF_COLS  = ['#4BA840', '#5DB352', '#7CC46F', '#3F9336'];
+  const pick = a => a[(Math.random() * a.length) | 0];
+  function makePiece(burst) {
+    const r = Math.random();
+    const kind = r < 0.5 ? 'petal' : r < 0.9 ? 'leaf' : 'pollen';
+    const col = kind === 'leaf' ? pick(LEAF_COLS) : pick(PETAL_COLS);
+    const p = {
+      kind, col, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, L: 0, Wd: 0, r: 0,
+      rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.03,
+      flip: Math.random() * 6.28, flipSpeed: 0.02 + Math.random() * 0.04,
+      fall: 0.25 + Math.random() * 0.55, ph: Math.random() * 100, life: 1, burst: !!burst
+    };
+    if (kind === 'petal')     { p.L = 10 + Math.random() * 6; p.Wd = 3 + Math.random() * 1.6; }
+    else if (kind === 'leaf') { p.L = 12 + Math.random() * 8; p.Wd = 3.4 + Math.random() * 2; }
+    else                      { p.r = 1 + Math.random() * 1.2; }
+    return p;
+  }
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const target = reduce ? 0 : Math.min(110, Math.round(W * H / 14000));
+    const ambient = parts.filter(p => !p.burst).length;
+    for (let i = ambient; i < target; i++) parts.push(makePiece(false));
+    measure();
+  }
+  function burst(x, y, n) {
+    for (let i = 0; i < n && parts.length < 520; i++) {
+      const a = Math.random() * 6.28, sp = 2 + Math.random() * 6;
+      const p = makePiece(true);
+      p.x = x; p.y = y;
+      p.vx = Math.cos(a) * sp; p.vy = Math.sin(a) * sp - 2;
+      p.spin = (Math.random() - 0.5) * 0.2;
+      p.flipSpeed = 0.05 + Math.random() * 0.1;
+      parts.push(p);
+    }
+  }
+
+  addEventListener('pointerdown', e => {
+    if (reduce) return;
+    let n = 10;
+    const dr = svg.getBoundingClientRect();
+    const cx = dr.left + dr.width / 2, cy = dr.top + dr.height / 2;
+    const d = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if (d < dr.width * 0.17) {
+      n = 70;
+      petals.forEach(p => { p.v += 22 + Math.random() * 10; });
+      core.setAttribute('r', 66);
+    } else if (d < dr.width * 0.46) {
+      n = 16;
+      petals.forEach(p => { p.v += 12 + Math.random() * 8; });
+    }
+    burst(e.clientX, e.clientY, n);
+    letters.forEach(l => {
+      const dx = l.hx - scrollX + l.x - e.clientX, dy = l.hy - scrollY + l.y - e.clientY;
+      const dd = Math.hypot(dx, dy) || 1;
+      if (dd < 220) { const f = 1 - dd / 220; l.vx += dx / dd * f * 14; l.vy += dy / dd * f * 14; l.vr += (Math.random() - 0.5) * f * 30; l.rest = false; }
+    });
+  });
+
+  function tick(t) {
+    const sx = scrollX, sy = scrollY;
+    mouse.vx *= 0.85; mouse.vy *= 0.85;
+
+    const R = 130;
+    for (let i = 0; i < letters.length; i++) {
+      const l = letters[i];
+      const cx = l.hx - sx + l.x, cy = l.hy - sy + l.y;
+      if ((cy < -200 || cy > H + 200) && l.rest) continue;
+      if (mouse.active) {
+        const dx = cx - mouse.x, dy = cy - mouse.y, d = Math.hypot(dx, dy);
+        if (d < R) {
+          const f = 1 - d / R, f2 = f * f, nx = dx / (d || 1), ny = dy / (d || 1);
+          l.vx += nx * f2 * 2.2 + mouse.vx * f * 0.05;
+          l.vy += ny * f2 * 2.2 + mouse.vy * f * 0.05;
+          l.vr += (nx * 0.6 + (Math.random() - 0.5) * 0.3) * f2 * 6;
+          l.rest = false;
+        }
+      }
+      if (l.rest) continue;
+      l.vx += -l.x * 0.055; l.vy += -l.y * 0.055; l.vr += -l.r * 0.07;
+      l.vx *= 0.86; l.vy *= 0.86; l.vr *= 0.85;
+      l.x += l.vx; l.y += l.vy; l.r += l.vr;
+      if (Math.abs(l.x) + Math.abs(l.y) + Math.abs(l.r) + Math.abs(l.vx) + Math.abs(l.vy) + Math.abs(l.vr) < 0.04) {
+        l.x = l.y = l.r = l.vx = l.vy = l.vr = 0; l.rest = true; l.el.style.transform = '';
+      } else {
+        l.el.style.transform = `translate3d(${l.x.toFixed(2)}px,${l.y.toFixed(2)}px,0) rotate(${l.r.toFixed(2)}deg)`;
+      }
+    }
+
+    if (!reduce) {
+      const dr = svg.getBoundingClientRect();
+      if (dr.bottom > 0 && dr.top < H) {
+        const scale = dr.width / 400;
+        const cx = dr.left + dr.width / 2, cy = dr.top + dr.height / 2;
+        const PR = 190 * scale;
+        let near = 0;
+        petals.forEach((p, i) => {
+          const cur = (p.base + p.off) * Math.PI / 180;
+          const tx = cx + Math.sin(cur) * 140 * scale, ty = cy - Math.cos(cur) * 140 * scale;
+          if (mouse.active) {
+            const dx = tx - mouse.x, dy = ty - mouse.y, d = Math.hypot(dx, dy);
+            if (d < PR) {
+              const f = 1 - d / PR, tanx = Math.cos(cur), tany = Math.sin(cur);
+              const torque = (dx / (d || 1)) * tanx + (dy / (d || 1)) * tany;
+              p.v += torque * f * 2.4 + (mouse.vx * tanx + mouse.vy * tany) * f * 0.06;
+              near = Math.max(near, f);
+            }
+          }
+          p.v += -p.off * 0.045; p.v *= 0.9; p.off += p.v;
+          const sway = Math.sin(t * 0.0012 + i * 0.9) * 2.2;
+          p.g.setAttribute('transform', `rotate(${(p.base + p.off + sway).toFixed(2)})`);
+        });
+        let ox = 0, oy = 0;
+        if (mouse.active) {
+          ox = Math.max(-1, Math.min(1, (mouse.x - cx) / 600)) * 8;
+          oy = Math.max(-1, Math.min(1, (mouse.y - cy) / 600)) * 8;
+        }
+        root.setAttribute('transform', `translate(${200 + ox},${200 + oy}) rotate(${(t * 0.004) % 360})`);
+        core.setAttribute('r', (57 + Math.sin(t * 0.002) * 1.5 + near * 4).toFixed(2));
+      }
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.flip += p.flipSpeed;
+      if (p.burst) {
+        p.vx = p.vx * 0.97 + Math.sin(t * 0.004 + p.ph) * 0.05;
+        p.vy = p.vy * 0.975 + 0.05;
+        p.life -= 0.004;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+      } else {
+        p.vx += Math.sin(t * 0.0015 + p.ph) * 0.014;
+        p.vy += (p.fall - p.vy) * 0.02;
+        p.vx *= 0.985;
+      }
+      if (mouse.active) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 140) {
+          const f = 1 - d / 140;
+          p.vx += dx / (d || 1) * f * 1.1 + mouse.vx * f * 0.05;
+          p.vy += dy / (d || 1) * f * 1.1 + mouse.vy * f * 0.05;
+        }
+      }
+      p.x += p.vx; p.y += p.vy; p.rot += p.spin + p.vx * 0.01;
+      if (!p.burst) {
+        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+      }
+      ctx.globalAlpha = p.burst ? p.life : 0.9;
+      ctx.fillStyle = p.col;
+      const f = 0.25 + 0.75 * Math.abs(Math.cos(p.flip));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.kind === 'petal') {
+        const L = p.L, w = p.Wd * f;
+        ctx.beginPath(); ctx.moveTo(-L / 2, 0);
+        ctx.bezierCurveTo(-L / 2, -w * 1.2, L * 0.2, -w * 1.3, L / 2, 0);
+        ctx.bezierCurveTo(L * 0.2, w * 1.3, -L / 2, w * 1.2, -L / 2, 0);
+        ctx.fill();
+      } else if (p.kind === 'leaf') {
+        const L = p.L, w = p.Wd * f;
+        ctx.beginPath(); ctx.moveTo(-L / 2, 0);
+        ctx.quadraticCurveTo(0, -w * 1.6, L / 2, 0);
+        ctx.quadraticCurveTo(0, w * 1.6, -L / 2, 0);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(L * 0.42, 0); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+
+  /* Re-measure when layout changes (fonts, resize, expanding lists) */
+  let mq = 0;
+  const remeasure = () => { cancelAnimationFrame(mq); mq = requestAnimationFrame(measure); };
+  addEventListener('resize', () => { resize(); });
+  addEventListener('load', remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.body);
+  resize();
+  if (!reduce) requestAnimationFrame(tick);
+})();
 </script>
+<script src="nav-daisy.js"></script>
 </body>
 </html>
