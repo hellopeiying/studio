@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Peiying Loh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: #000; font-family: 'Outfit', sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+:root {
+  --green:  #4BA840;
+  --yellow: #F2D94E;
+  --rule:   rgba(0,0,0,0.09);
+  --serif:  'Quattrocento', Georgia, serif;
+  --sans:   'Outfit', sans-serif;
+  --nav-h:  56px;
+  --pad:    clamp(1.5rem, 5vw, 3.5rem);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid var(--rule);
+  display: flex; align-items: center; padding: 0 var(--pad);
+}
+.nav-home {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+  color: #000; text-decoration: none;
+}
+.nav-home:hover { text-decoration: underline; }
+.nav-label {
+  margin-left: auto;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #999;
+}
+
+/* ── PAGE ── */
+.page-wrap {
+  margin-top: var(--nav-h);
+  padding: 4rem var(--pad) 7rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header {
+  padding-bottom: 2rem;
+  border-bottom: 0.5px solid #000;
+  margin-bottom: 0;
+}
+.page-header h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.1;
+}
+.page-header p {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem; color: #666; max-width: 520px;
+}
+
+/* ── PROJECT ROWS ── */
+.project-list { list-style: none; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  padding: 2.75rem 0;
+  border-bottom: 0.5px solid var(--rule);
+  text-decoration: none;
+  color: #000;
+  transition: opacity 0.15s;
+}
+.project-row:hover { opacity: 0.75; }
+
+.project-thumb {
+  aspect-ratio: 4/3;
+  background: #f4f4f4;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.project-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.project-info {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.75rem;
+}
+.project-meta {
+  display: flex; align-items: center; gap: 1.25rem;
+}
+.project-year {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #999;
+}
+.project-tags {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+}
+.project-tag {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #bbb;
+}
+.project-title {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700; line-height: 1.2;
+}
+.project-desc {
+  font-size: 0.9375rem; line-height: 1.75; color: #444;
+  max-width: 540px;
+}
+.project-cta {
+  display: inline-block;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #000;
+  border-bottom: 1px solid #000; padding-bottom: 2px;
+  margin-top: 0.25rem; width: fit-content;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 0.5px solid var(--rule);
+  padding: 1.25rem var(--pad);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+.footer-copy { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #000; }
+.footer-link { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #000; text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .project-thumb { aspect-ratio: 16/9; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-home">Peiying Loh</a>
+  <span class="nav-label">Projects</span>
+</nav>
+
+<div class="page-wrap" style="padding-top: calc(var(--nav-h) + 4rem);">
+
+  <div class="page-header">
+    <h1>Studio Projects</h1>
+    <p>My data stories and pieces of visual journalism.</p>
+  </div>
+
+  <ul class="project-list" id="projectList"></ul>
+
+</div>
+
+<footer>
+  <span class="footer-copy" id="footer-copy"></span>
+  <div style="display:flex; gap: 2rem;">
+    <a href="index.html" class="footer-link">Home</a>
+    <a href="about.html" class="footer-link">Profile</a>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+document.getElementById('footer-copy').textContent = `© ${CONTENT.meta.year} ${CONTENT.meta.name}`;
+
+function daisySVG(accentColor) {
+  const dotColor = accentColor === '#F2D94E' ? '#111' : accentColor === '#111111' ? '#F2D94E' : '#111';
+  return `<svg width="64" height="64" viewBox="0 0 120 120" fill="none"><g transform="translate(60,60)">
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(40)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(80)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(120)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(160)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(200)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(240)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(280)"/>
+    <ellipse cx="0" cy="-28" rx="9" ry="19" fill="#F2D94E" transform="rotate(320)"/>
+    <circle cx="0" cy="0" r="14" fill="${dotColor}"/>
+  </g></svg>`;
+}
+
+const list = document.getElementById('projectList');
+
+CONTENT.studio.projects.forEach(p => {
+  const tags = (p.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('');
+
+  const thumbHTML = p.imageSrc
+    ? `<img src="${p.imageSrc}" alt="${p.title}" loading="lazy">`
+    : `<div class="thumb-placeholder">${daisySVG(p.accentColor || '#4BA840')}</div>`;
+
+  const li = document.createElement('li');
+  li.innerHTML = `
+    <a class="project-row" href="project.html?id=${p.id}">
+      <div class="project-thumb">${thumbHTML}</div>
+      <div class="project-info">
+        <div class="project-meta">
+          <span class="project-year">${p.year || ''}</span>
+          <div class="project-tags">${tags}</div>
+        </div>
+        <div class="project-title">${p.title}</div>
+        <p class="project-desc">${p.description || ''}</p>
+        <span class="project-cta">View project</span>
+      </div>
+    </a>`;
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>

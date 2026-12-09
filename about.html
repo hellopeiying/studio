@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Peiying Loh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: #000; font-family: 'Outfit', sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+:root {
+  --green:  #4BA840;
+  --yellow: #F2D94E;
+  --rule:   rgba(0,0,0,0.09);
+  --serif:  'Quattrocento', Georgia, serif;
+  --sans:   'Outfit', sans-serif;
+  --nav-h:  56px;
+  --pad:    clamp(1.5rem, 5vw, 3.5rem);
+  --body-w: 680px;
+}
+
+.ag { color: var(--green); }
+.ay { background: var(--yellow); color: #000; padding: 0 3px; border-radius: 1px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid var(--rule);
+  display: flex; align-items: center; padding: 0 var(--pad);
+}
+.nav-home {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+  color: #000; text-decoration: none;
+}
+.nav-home:hover { text-decoration: underline; }
+.nav-label {
+  margin-left: auto;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #999;
+}
+
+/* ── BODY ── */
+.page-body {
+  max-width: var(--body-w);
+  margin: 0 auto;
+  padding: 5rem var(--pad) 7rem;
+}
+
+/* Prose */
+.prose p {
+  font-size: 1.0625rem; line-height: 1.9; color: #000;
+  margin-bottom: 1.5rem;
+}
+.prose p:last-child { margin-bottom: 0; }
+
+/* Section heading */
+.section-head {
+  margin: 5rem 0 2.25rem;
+  padding-top: 2rem;
+  border-top: 0.5px solid #000;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 700; color: #000; line-height: 1.1;
+}
+.section-meta {
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #999; margin-top: 0.5rem;
+}
+
+/* Pull quote */
+.pullquote {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.55; color: #000;
+  padding: 2.25rem 0;
+  border-top: 0.5px solid #000;
+  border-bottom: 0.5px solid #000;
+  margin: 3rem 0;
+}
+
+/* Image slots */
+.img-slot {
+  width: 100%;
+  background: #f4f4f4;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; margin: 2.5rem 0;
+}
+.img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-slot.landscape { aspect-ratio: 3/2; }
+.img-slot.cinematic { aspect-ratio: 16/9; }
+.img-slot.portrait  { aspect-ratio: 3/4; }
+.img-slot.square    { aspect-ratio: 1/1; }
+.img-label {
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #bbb;
+  text-align: center; padding: 1.5rem;
+}
+.img-caption {
+  font-size: 11px; color: #999; letter-spacing: 0.03em;
+  margin-top: -1.75rem; margin-bottom: 2.5rem; line-height: 1.6;
+}
+
+/* Full-bleed wide image */
+.img-wide {
+  width: 100vw;
+  position: relative;
+  left: 50%; right: 50%;
+  margin-left: -50vw; margin-right: -50vw;
+  margin-top: 3.5rem; margin-bottom: 3.5rem;
+}
+.img-wide .img-slot { margin: 0; }
+.img-wide .img-caption {
+  max-width: var(--body-w);
+  margin: 0.75rem auto 0;
+  padding: 0 var(--pad);
+}
+
+/* Two-up images */
+.img-pair {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin: 2.5rem 0;
+}
+.img-pair .img-slot { margin: 0; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 0.5px solid var(--rule);
+  padding: 1.25rem var(--pad);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+.footer-copy { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #000; }
+.footer-link { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #000; text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  :root { --nav-h: 52px; }
+  .page-body { padding: calc(var(--nav-h) + 2.5rem) 1.5rem 5rem; }
+  .img-wide { width: 100%; left: 0; margin-left: 0; margin-right: 0; }
+  .img-pair { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .page-body { padding: calc(var(--nav-h) + 2rem) 1.25rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-home">Peiying Loh</a>
+  <span class="nav-label">Profile</span>
+</nav>
+
+<!-- BODY -->
+<div class="page-body" style="padding-top: calc(var(--nav-h) + 4rem);">
+
+  <div class="prose" style="margin-top: 0;">
+    <p>
+      I am based in Uppsala, Sweden. I co-founded Kontinentalist, which ran for a decade from 2017 to 2026, and served on the board of the Society for News Design from 2024 to 2026.
+    </p>
+  </div>
+
+  <!-- KONTINENTALIST -->
+  <div class="section-head">
+    <h2>Kontinentalist</h2>
+    <p class="section-meta">Co-Founder &amp; Editorial Director &middot; March 2017 – January 2027</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      I started <span class="ag">Kontinentalist</span> in 2017 with Potato Productions, founded to make research more accessible, and with a belief that greater access to information can empower citizens with data-driven insights in a time of major geopolitical and climate upheaval. Asia has a wealth of data, but general comprehension and access to this is poor. In an age where societies are increasingly divided and misinformation is rife, data is all the more important for clarifying discussions.
+    </p>
+    <p>
+      In my ten years with Kontinentalist,I worked directly with a diverse group of more than 60 organisations across Asia Pacific and Europe. Most of these are non-profit organisations, ranging from bigger institutions such as the Asian Development Bank and the Global Initiative Against Transnational Organized Crime, to smaller groups such as Women's Fund Asia and Fair Finance Asia.
+    </p>
+    <p>
+      Kontinentalist was both a publication and a studio. Our stories covered a wide range of topics, from rubber colonialism in British Malaya to the rise of Boys' Love in Asian media. I am especially proud of Kontinentalist's mission-driven work. We told stories addressing sensitive topics concerning human rights and welfare, social justice, inequality of all types, and climate change — crucially, doing so with empathy and sensitivity towards the experiences of those affected. Our stories, including some of my own, have been cited in academic papers and reports by international agencies.
+    </p>
+  </div>
+
+  <div class="img-slot cinematic">
+      <img src="kontinentalist-1.jpg" alt="Homepage of Kontinentalist at December 2026">
+  </div>
+  <p class="img-caption">Kontinentalist's homepage at December 2026</p>
+
+  <div class="prose">
+    <p>
+      My background in history, and belief in feminist principles and decolonial perspectives greatly influenced the tenor of Kontinentalist's stories. Our stories aimed to counter narratives that put Asian stories in a deficit-framing and challenge long-held assumptions and stereotypes, centering Asian experiences with dignity at at times, joy, to encourage a more diverse and inclusive mediascape. Portrayals of Asia are often problematic — civil unrest, authoritarianism, or beset by poverty and disasters. Even in positive discussions, Asia is exoticised, shrouded in mystery, steeped in tradition, backwards and stuck in time. It is important to me that stories represent Asia accurately on our terms, elucidating our complex and unique histories and cultures.
+    </p>
+    <p>
+      Building Kontinentalist was no easy feat, and a steep learning curve. I started from scratch, as data storytelling as a practice in Singapore was nascent when we started. I taught myself the necessary tools of our trade — from Geographic Information Systems to product management, data visualisation, and storytelling. More crucially, I had to learn how to be a leader on the job. My understanding and definition of leadership is to help others find their potential in what they can achieve, with capacity development as focus. It was important to me to create a place where members had voice and choice over their work, and consensus-building was central to our decision-making processes.
+    </p>
+  </div>
+
+<div class="img-slot cinematic">
+      <img src="outlier-1.jpg" alt="Peiying Loh and Leticia Pozza speaking at Outier 2024, on running feminist data studios">
+  </div>
+  <p class="img-caption">Peiying Loh and Leticia Pozza speaking at Outlier 2024</p>
+
+  <div class="prose">
+    <p>
+      Alongside the editorial output, I designed and led Kontinentalist's studio and flagship <span class="ay">data storytelling workshops</span>. Our studio delivered end-to-end services in content development, and also supported clients with research, copywriting, copyediting, graphic design, web development, and social media communications. Our workshops were practical, hands-on sessions for journalists, NGO communicators, and researchers who want to tell better stories with numbers, drawing on a feminist and decolonial framework: who gets to produce data, whose data gets trusted, and whose stories the visualisation canon was built to tell.
+    </p>
+    <p>
+      I have served as a judge for the Information is Beautiful Awards in 2023 and 2024, and have spoken at Outlier, IEEE VISAP, and elsewhere.
+    </p>
+    <p>
+      Kontinentalist has been recognised by the Information is Beautiful Awards, WAN-IFRA's Asian Digital Media Awards, the Society for News Design, the Singapore Press Club, and the Sigma Data Journalism Awards. This included Gold in the Humanitarian category from IIB for the story, "Abandoned at Sea: The Desperate Journeys of Rohingya Refugees", the Award of Excellence for the story, "How attainable is the Singapore dream: An investigation into public housing", and a Bronze for Best Studio from IIB in 2025.
+    </p>
+  </div>
+
+  <div class="img-slot cinematic">
+       <img src="nzworkshop-1.jpg" alt="Teaching data storytelling at Data Aotearoa, New Zealand, 2023">
+  </div>
+  <p class="img-caption">Conducting a data storytelling workshop at Data Aotearoa in New Zealand, 2023</p>
+
+  <!-- ASIAN CIVILISATIONS MUSEUM -->
+  <div class="section-head">
+    <h2>Asian Civilisations Museum</h2>
+    <p class="section-meta">Curatorial Research Assistant &middot; October 2014 – January 2017</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Before Kontinentalist, I spent two and a half years in the curatorial department at the <span class="ag">Asian Civilisations Museum</span> in Singapore. There I had the privilege of working closely with curators, conservators, and objects to design narratives and experiences for key exhibitions, such as the Trade Gallery, Christianity in Asia, and Port Cities exhibition. I got to see first hand how curatorial judgments make a huge difference to our visitors experience history, and how orientalism and colonialism have shaped the way we understand and interpret material culture in ways that are often invisible and must be challenged. 
+    </p>
+    <p>
+      The work was research-intensive and collaborative. My primary function was to support acqusitions, where I researched the contextual history and craft of material culture, namely in objects. I wrote object labels and interpretive texts, contributed to thematic narratives for exhibitions. I also acted as Project Coordinator for the two exhibitions I worked on, which included extensive liaison with external stakeholders, such as lenders, donors, and other museums which spanned 5 countries and over 20 institutions.
+    <p>
+      I contributed a chapter on Christianity in 19th-century Singapore to the exhibition catalogue and publication for "Christianity in Asia", tracing how colonial religious history intersected with local social and material culture.
+    </p>
+    <p>
+      The curatorial instinct to look at an object of history and investigate its stories and what cross cultural elements influenced its design and creation stayed with me over the years. It is what makes data journalism feel continuous with history rather than separate from it.
+    </p>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section-head">
+    <h2>Education</h2>
+    <p class="section-meta">NUS · University of Edinburgh</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      I read History and European Studies at the National University of Singapore, graduating with Second Class Upper Honours. I received the Benjamin Batson History Prize — awarded to the best student in the History examination — and the George Edwin Bogaars Memorial Book Prize. The training in evidence, argument, and historiography remains the scaffolding beneath everything else.
+    </p>
+  </div>
+
+<div class="img-slot portrait">
+      <img src="uoe-1.jpg" alt="Writing retreat for University of Edinburgh, Edinburgh Futures Institute 2024">
+  </div>
+  <p class="img-caption">Writing Retreat for University of Edinburgh, Edinburgh Futures Institute 2024</p>
+
+  <div class="prose">
+    <p>
+      In 2024, I graduated with distinction with an <span class="ay">MSc in Data, Inequality &amp; Society</span> at the University of Edinburgh, awarded a Chevening Scholarship by the UK FCDO. My dissertation asked questions about Indigenous memories in Singapore, how they've been interpreted and represented, and focused on a way of remembering that centered their epistemologies. Here is where I learnt about qualitative and quanitative methods and perspectives to understanding inequalities, structural violence and coloniality.
+    </p>
+    <p>
+      In 2019, I represented Singapore at the IATSS Forum Leadership Programme in Japan, a two-month programme in cross-cultural dialogue and collaborative problem-solving that remains one of the more formative experiences of my career.
+    </p>
+  </div>
+   </div>
+
+<footer>
+  <span class="footer-copy">© 2025 Peiying Loh</span>
+  <div style="display:flex; gap: 2rem;">
+    <a href="index.html" class="footer-link">Home</a>
+  </div>
+</footer>
+
+</body>
+</html>

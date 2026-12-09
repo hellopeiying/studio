@@ -38,13 +38,13 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: var(--na
 
 .project-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--nav-h)); border-bottom: 0.5px solid var(--rule); }
 .project-hero-text { padding: var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
-.project-hero-visual { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); background: #F5F5F0; display: flex; align-items: center; justify-content: center; border-left: 0.5px solid var(--rule); overflow: hidden; }
+.project-hero-visual { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); background: #fff; display: flex; align-items: center; justify-content: center; border-left: 0.5px solid var(--rule); overflow: hidden; }
 
 .project-label { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #111; }
 .project-year { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; color: #111; }
 .project-title { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; color: #111; letter-spacing: -0.01em; }
-.project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.project-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 1px; background: #F0F0F0; color: #111; }
+.project-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.project-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #999; }
 .project-desc { font-size: 1.05rem; line-height: 1.8; color: #111; max-width: 520px; }
 
 /* Body content */
@@ -72,6 +72,22 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: var(--na
 .pnav-dir { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #999; }
 .pnav-title { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: #111; }
 .pnav-link.next { text-align: right; }
+
+/* Story link */
+.story-link {
+  display: inline-block; margin-top: 0.5rem;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #000; text-decoration: none;
+  border-bottom: 1px solid #000; padding-bottom: 2px;
+}
+.story-link:hover { opacity: 0.6; }
+
+/* Image caption */
+.img-caption {
+  font-size: 11px; color: #999; letter-spacing: 0.03em;
+  margin-top: -0.5rem; margin-bottom: 1.5rem; line-height: 1.6;
+  padding: 0 var(--pad);
+}
 
 /* Not found */
 .not-found { margin-top: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - var(--nav-h)); gap: 1.5rem; text-align: center; padding: var(--pad); }
@@ -104,7 +120,7 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 <body>
 
 <nav>
-  <a href="index.html#studio" class="nav-back">Back</a>
+  <a href="projects.html" class="nav-back">Projects</a>
   <a href="index.html" class="nav-home">Peiying Loh</a>
 </nav>
 
@@ -112,7 +128,6 @@ footer { border-top: 0.5px solid var(--rule); padding: 1.25rem var(--pad); displ
 
 <footer>
   <span class="footer-copy" id="footer-copy"></span>
-  <a href="https://kontinentalist.com" class="footer-link" target="_blank" rel="noopener">Kontinentalist ↗</a>
 </footer>
 
 <script src="content.js"></script>
@@ -146,7 +161,7 @@ if (!project) {
     <div class="not-found">
       <h1>Project not found.</h1>
       <p>This project doesn't exist or the link may be outdated.</p>
-      <a href="index.html" style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#111;text-decoration:none;border-bottom:1px solid #111;padding-bottom:2px;">← Back to home</a>
+      <a href="index.html" style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#111;text-decoration:none;border-bottom:1px solid #111;padding-bottom:2px;">Back to home</a>
     </div>`;
 } else {
   // Prev / Next project links
@@ -156,17 +171,51 @@ if (!project) {
   // Update page title
   document.title = `${project.title} — Peiying Loh`;
 
-  const bgColor = project.accentColor === '#F2D94E' ? '#FFFFF0' : project.accentColor === '#111111' ? '#F5F5F5' : '#EEF7EC';
   const tagsHTML = project.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
 
-  const prevHTML = prev ? `<a href="project.html?id=${prev.id}" class="pnav-link prev"><span class="pnav-dir">← Previous</span><span class="pnav-title">${prev.title}</span></a>` : `<span></span>`;
-  const nextHTML = next ? `<a href="project.html?id=${next.id}" class="pnav-link next"><span class="pnav-dir">Next →</span><span class="pnav-title">${next.title}</span></a>` : `<span></span>`;
+  const prevHTML = prev ? `<a href="project.html?id=${prev.id}" class="pnav-link prev"><span class="pnav-dir">Previous</span><span class="pnav-title">${prev.title}</span></a>` : `<span></span>`;
+  const nextHTML = next ? `<a href="project.html?id=${next.id}" class="pnav-link next"><span class="pnav-dir">Next</span><span class="pnav-title">${next.title}</span></a>` : `<span></span>`;
 
-  // Build 3 image slots (placeholders until real images are added)
-  const imageSlots = [1, 2, 3].map(n => `
-    <div class="image-slot">
-      <span>Image ${n}</span>
-    </div>`).join('');
+  // Hero visual: cover image if available, else daisy
+  const heroVisualHTML = project.imageSrc
+    ? `<img src="${project.imageSrc}" alt="${project.title}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+    : `<div class="project-daisy">${daisySVG(project.accentColor)}</div>`;
+
+  // Body text: longDescription (array or string) or fall back to description
+  let bodyParas = '';
+  if (project.longDescription) {
+    const paras = Array.isArray(project.longDescription)
+      ? project.longDescription
+      : [project.longDescription];
+    bodyParas = paras.map(para => `<p>${para}</p>`).join('\n');
+  } else {
+    bodyParas = `<p>${project.description}</p>`;
+  }
+
+  // Live story link
+  const storyLinkHTML = project.url
+    ? `<a href="${project.url}" target="_blank" rel="noopener" class="story-link">Read the full story</a>`
+    : '';
+
+  // Images: from project.images array, or placeholder slots
+  let imagesHTML = '';
+  const imgs = project.images && project.images.filter(i => i.src);
+  if (imgs && imgs.length > 0) {
+    imagesHTML = `
+      <div class="project-images">
+        <div class="image-grid">
+          ${imgs.map(i => `
+            <div class="image-slot">
+              <img src="${i.src}" alt="${i.caption || ''}">
+            </div>
+            ${i.caption ? `<p class="img-caption">${i.caption}</p>` : ''}
+          `).join('')}
+        </div>
+      </div>`;
+  } else if (!imgs || imgs.length === 0) {
+    // No images defined — no placeholder grid shown
+    imagesHTML = '';
+  }
 
   document.getElementById('projectContent').innerHTML = `
     <div class="project-page">
@@ -180,24 +229,20 @@ if (!project) {
           <h1 class="project-title">${project.title}</h1>
           <div class="project-tags">${tagsHTML}</div>
           <p class="project-desc">${project.description}</p>
+          ${storyLinkHTML}
         </div>
-        <div class="project-hero-visual" style="background:${bgColor};">
-          <div class="project-daisy">${daisySVG(project.accentColor)}</div>
+        <div class="project-hero-visual">
+          ${heroVisualHTML}
         </div>
       </div>
 
       <div class="project-body">
         <div class="project-body-section">
-          <h2>About this project</h2>
-          <p>${project.description}</p>
-          <p>${project.longDescription}</p>
+          ${bodyParas}
         </div>
       </div>
 
-      <div class="project-images">
-        <h2>Images</h2>
-        <div class="image-grid">${imageSlots}</div>
-      </div>
+      ${imagesHTML}
 
       <div class="project-nav">
         ${prevHTML}
